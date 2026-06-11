@@ -1,0 +1,35 @@
+# ============================================================
+# Facial Emotion Recognition (FER) — Dépendances Python
+# Compatible Python 3.9+
+# Installer avec : pip install -r requirements.txt
+# ============================================================
+
+# --- Deep Learning ---
+tensorflow>=2.12.0
+
+# --- Traitement des données ---
+numpy>=1.23.0
+pandas>=1.5.0
+
+# --- Visualisation ---
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# --- Machine Learning (métriques, utilitaires) ---
+scikit-learn>=1.2.0
+
+# --- Traitement d'images ---
+Pillow>=9.0.0          # PIL — chargement images JAFFE (.tiff)
+opencv-python>=4.7.0   # cv2 — chargement images RAF-DB
+
+# --- Optimisation d'hyperparamètres ---
+optuna>=3.0.0
+optuna-integration>=3.0.0
+
+# --- Monitoring système (gc, psutil, ctypes utilisés dans les notebooks) ---
+psutil>=5.9.0
+
+# --- Jupyter ---
+jupyter>=1.0.0
+notebook>=6.5.0
+ipykernel>=6.0.0
