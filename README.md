@@ -1,3 +1,56 @@
+# Facial Emotion Recognition with CNNs
+
+Three CNN experiments compare facial-expression recognition techniques across CK+, JAFFE, and RAF-DB.
+
+## Overview
+
+The notebooks explore a shared CNN architecture with data augmentation, class weighting, alternative loss functions, and hyperparameter search. The CK+ notebook includes saved experiment outputs; no training rerun is needed to review the results below.
+
+## CK+ results
+
+The chart uses saved validation outputs from [`notebooks/CK+_FER_CNN.ipynb`](notebooks/CK%2B_FER_CNN.ipynb).
+
+![Saved CK+ baseline and loss-function comparison](image.png)
+
+| Experiment | Recorded validation accuracy |
+|---|---:|
+| Cross-entropy baseline | 89.67% |
+| Label smoothing | 92.39% |
+| Combined loss with alpha/beta search | 96.74% |
+
+These are exploratory notebook results, not an independent benchmark: the notebook reuses its 20% test split as validation data during early stopping and hyperparameter search. A separate untouched test set is needed for an unbiased final score.
+
+## Notebooks and data
+
+- [`notebooks/CK+_FER_CNN.ipynb`](notebooks/CK%2B_FER_CNN.ipynb) — CK+ loss-function and optimization experiments.
+- [`notebooks/JAFFE_FER_CNN.ipynb`](notebooks/JAFFE_FER_CNN.ipynb) — JAFFE experiments.
+- [`notebooks/RAFDB_FER_CNN.ipynb`](notebooks/RAFDB_FER_CNN.ipynb) — RAF-DB experiments.
+- `datasets/` — dataset files and folders used by the notebooks.
+
+## Quick start
+
+Use Python 3.9 or later, install the dependencies, and launch the notebook you want to explore:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Update dataset paths in a notebook if your local layout differs. Check each dataset's original access and redistribution terms before sharing or reusing its files.
+
+## Limitations
+
+The notebooks are independent experiments with dataset-specific results. The CK+ notebook's split reuse limits the strength of its reported scores; its saved outputs should be treated as exploratory.
+
+## Tech stack
+
+Python · TensorFlow/Keras · NumPy · pandas · scikit-learn · Jupyter
+
+<details>
+<summary>Original detailed guide</summary>
+
 # Facial Emotion Recognition (FER) avec CNN
 
 Projet de reconnaissance des émotions faciales utilisant des réseaux de neurones convolutifs (CNN), comparant différentes **fonctions de perte** et techniques d'optimisation sur trois datasets publics.
@@ -106,3 +159,5 @@ Ouvrir le notebook souhaité dans le dossier `notebooks/`.
 - Les notebooks sont **indépendants** : chacun peut être exécuté séparément.
 - Le notebook **JAFFE** installe automatiquement `optuna` si absent (`subprocess`).
 - L'entraînement complet peut prendre plusieurs minutes selon la machine (GPU recommandé).
+
+</details>
